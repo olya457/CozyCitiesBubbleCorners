@@ -84,6 +84,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+
+        // Google Maps API key for react-native-maps. Provide MAPS_API_KEY in
+        // gradle.properties (or local.properties); falls back to empty so the
+        // app still builds (the map tiles just won't load without a key).
+        def mapsApiKey = project.hasProperty('MAPS_API_KEY') ? project.property('MAPS_API_KEY') : ""
+        manifestPlaceholders = [MAPS_API_KEY: mapsApiKey]
     }
     signingConfigs {
         debug {
