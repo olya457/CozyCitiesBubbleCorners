@@ -1,4 +1,4 @@
-import { QuizQuestion } from './types';
+import { QuizQuestion } from '../shared/types/content';
 
 /** Points earned per correct answer. */
 export const POINTS_PER_CORRECT = 20;

@@ -7,15 +7,15 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { TabScreenProps } from '../../navigation/types';
-import Screen from '../../components/Screen';
-import Chip from '../../components/Chip';
-import Icon from '../../components/Icon';
-import BubblePointsBadge from '../../components/BubblePointsBadge';
-import LocationCard from './LocationCard';
-import { locations, LOCATION_FILTERS } from '../../data/locations';
-import { colors, spacing, type } from '../../theme';
-import { useApp } from '../../context/AppContext';
+import { TabScreenProps } from '../../../navigation/types';
+import Screen from '../../../components/Screen';
+import Chip from '../../../components/Chip';
+import Icon from '../../../components/Icon';
+import BubblePointsBadge from '../../../components/BubblePointsBadge';
+import LocationCard from '../components/LocationCard';
+import { locations, LOCATION_FILTERS } from '../locations.data';
+import { colors, spacing, type } from '../../../theme';
+import { useApp } from '../../../context/AppContext';
 
 const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) => {
   const { points } = useApp();
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, ...type.body, color: colors.textDark, padding: 0 },
   filters: { marginTop: spacing.lg, marginHorizontal: -spacing.xl },
   filtersContent: { paddingHorizontal: spacing.xl },
-  list: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xxl },
+  list: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: 130 },
   sectionTitle: { ...type.h2, color: colors.primaryDark, marginBottom: spacing.md },
   empty: { ...type.body, color: colors.textMuted, textAlign: 'center', marginTop: spacing.xxl },
 });

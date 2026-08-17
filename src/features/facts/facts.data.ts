@@ -1,4 +1,4 @@
-import { Fact } from './types';
+import { Fact } from '../shared/types/content';
 
 export const facts: Fact[] = [
   { id: 1, emoji: '🏡', title: 'Window Corners', tag: 'Cozy Architecture', text: 'Small windows, flower boxes, and soft curtains often make old streets feel warmer because they create a sense of private life behind the buildings. Even a simple window can turn an ordinary wall into a cozy travel detail.' },

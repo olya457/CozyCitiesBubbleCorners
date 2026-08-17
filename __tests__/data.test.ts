@@ -5,11 +5,11 @@
  * @format
  */
 
-import { locations } from '../src/data/locations';
-import { quizQuestions, pickQuizQuestions, QUIZ_LENGTH } from '../src/data/quiz';
-import { facts } from '../src/data/facts';
-import { dailyTasks } from '../src/data/tasks';
-import { wallpapers } from '../src/data/wallpapers';
+import { locations } from '../src/features/discover/locations.data';
+import { quizQuestions, pickQuizQuestions, QUIZ_LENGTH } from '../src/features/quiz/quiz.data';
+import { facts } from '../src/features/facts/facts.data';
+import { dailyTasks } from '../src/features/facts/tasks.data';
+import { wallpapers } from '../src/features/wallpapers/wallpapers.data';
 import { locationImages, wallpaperImages } from '../src/assets';
 
 test('every location has content and a matching image', () => {

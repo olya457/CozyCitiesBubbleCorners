@@ -1,10 +1,10 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Location } from '../../data/types';
-import { locationImages } from '../../assets';
-import { colors, radius, spacing, type } from '../../theme';
-import Icon from '../../components/Icon';
-import { useApp } from '../../context/AppContext';
+import { Location } from '../../shared/types/content';
+import { locationImages } from '../../../assets';
+import { colors, radius, spacing, type } from '../../../theme';
+import Icon from '../../../components/Icon';
+import { useApp } from '../../../context/AppContext';
 
 type Props = {
   location: Location;

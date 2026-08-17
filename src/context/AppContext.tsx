@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { wallpapers } from '../data/wallpapers';
+import { wallpapers } from '../features/wallpapers/wallpapers.data';
 
 export type CustomPoint = { id: string; title: string; lat: number; lng: number };
 

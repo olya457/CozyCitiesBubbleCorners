@@ -1,13 +1,13 @@
 import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { TabScreenProps } from '../../navigation/types';
-import Screen from '../../components/Screen';
-import PrimaryButton from '../../components/PrimaryButton';
-import BubblePointsBadge from '../../components/BubblePointsBadge';
-import { images } from '../../assets';
-import { POINTS_PER_CORRECT, QUIZ_LENGTH } from '../../data/quiz';
-import { colors, radius, spacing, type } from '../../theme';
-import { useApp } from '../../context/AppContext';
+import { TabScreenProps } from '../../../navigation/types';
+import Screen from '../../../components/Screen';
+import PrimaryButton from '../../../components/PrimaryButton';
+import BubblePointsBadge from '../../../components/BubblePointsBadge';
+import { images } from '../../../assets';
+import { POINTS_PER_CORRECT, QUIZ_LENGTH } from '../quiz.data';
+import { colors, radius, spacing, type } from '../../../theme';
+import { useApp } from '../../../context/AppContext';
 
 const QuizIntroScreen: React.FC<TabScreenProps<'Quiz'>> = ({ navigation }) => {
   const { points } = useApp();
@@ -65,7 +65,7 @@ const QuizIntroScreen: React.FC<TabScreenProps<'Quiz'>> = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
+  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 130 },
   badgeRow: { alignItems: 'flex-end' },
   logo: { alignSelf: 'center' },
   title: { ...type.display, color: colors.primaryDark, textAlign: 'center', marginTop: spacing.sm },

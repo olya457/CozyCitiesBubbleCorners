@@ -1,4 +1,4 @@
-import { Location } from './types';
+import { Location } from '../shared/types/content';
 
 /** Filter chips shown above the discovery list. "All" is prepended in the UI. */
 export const LOCATION_FILTERS = [

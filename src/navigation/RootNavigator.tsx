@@ -3,12 +3,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './types';
 
-import SplashScreen from '../screens/SplashScreen';
-import OnboardingScreen from '../screens/OnboardingScreen';
+import SplashScreen from '../features/app/screens/SplashScreen';
+import OnboardingScreen from '../features/app/screens/OnboardingScreen';
 import TabNavigator from './TabNavigator';
-import LocationDetailScreen from '../screens/discover/LocationDetailScreen';
-import QuizPlayScreen from '../screens/quiz/QuizPlayScreen';
-import QuizResultScreen from '../screens/quiz/QuizResultScreen';
+import LocationDetailScreen from '../features/discover/screens/LocationDetailScreen';
+import QuizPlayScreen from '../features/quiz/screens/QuizPlayScreen';
+import QuizResultScreen from '../features/quiz/screens/QuizResultScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

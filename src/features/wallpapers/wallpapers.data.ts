@@ -1,4 +1,4 @@
-import { Wallpaper } from './types';
+import { Wallpaper } from '../shared/types/content';
 
 /**
  * Seven phone wallpapers. The first three start unlocked (matching the

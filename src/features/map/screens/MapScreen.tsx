@@ -9,16 +9,16 @@ import {
   View,
 } from 'react-native';
 import MapView, { LatLng, MapPressEvent, Marker, Polyline, Region } from 'react-native-maps';
-import { TabScreenProps } from '../../navigation/types';
-import Screen from '../../components/Screen';
-import Icon from '../../components/Icon';
-import PrimaryButton from '../../components/PrimaryButton';
-import BubblePointsBadge from '../../components/BubblePointsBadge';
-import Toast, { ToastState } from '../../components/Toast';
-import { locations } from '../../data/locations';
-import { locationImages } from '../../assets';
-import { colors, radius, spacing, type } from '../../theme';
-import { useApp, CustomPoint } from '../../context/AppContext';
+import { TabScreenProps } from '../../../navigation/types';
+import Screen from '../../../components/Screen';
+import Icon from '../../../components/Icon';
+import PrimaryButton from '../../../components/PrimaryButton';
+import BubblePointsBadge from '../../../components/BubblePointsBadge';
+import Toast, { ToastState } from '../../../components/Toast';
+import { locations } from '../../discover/locations.data';
+import { locationImages } from '../../../assets';
+import { colors, radius, spacing, type } from '../../../theme';
+import { useApp, CustomPoint } from '../../../context/AppContext';
 
 const INITIAL_REGION: Region = {
   latitude: 50.5,
@@ -219,6 +219,7 @@ const styles = StyleSheet.create({
   mapContainer: {
     flex: 1,
     marginHorizontal: spacing.lg,
+    marginBottom: spacing.sm,
     borderRadius: radius.lg,
     overflow: 'hidden',
   },
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   hintText: { ...type.tiny, fontWeight: '700', color: colors.primaryDark },
-  footer: { paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
+  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 122 },
   modalBackdrop: {
     flex: 1,
     backgroundColor: colors.overlay,

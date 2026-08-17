@@ -2,12 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
-import { RootStackScreenProps } from '../../navigation/types';
-import GradientBackground from '../../components/GradientBackground';
-import PrimaryButton from '../../components/PrimaryButton';
-import { BubbleMark } from '../../components/BubblePointsBadge';
-import { colors, radius, spacing, type } from '../../theme';
-import { useApp } from '../../context/AppContext';
+import { RootStackScreenProps } from '../../../navigation/types';
+import GradientBackground from '../../../components/GradientBackground';
+import PrimaryButton from '../../../components/PrimaryButton';
+import { BubbleMark } from '../../../components/BubblePointsBadge';
+import { colors, radius, spacing, type } from '../../../theme';
+import { useApp } from '../../../context/AppContext';
 
 const message = (accuracy: number) => {
   if (accuracy >= 0.9) return 'You know your charming corners of Europe very well!';

@@ -9,13 +9,13 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { RootStackScreenProps } from '../../navigation/types';
-import { getLocationById } from '../../data/locations';
-import { locationImages } from '../../assets';
-import { colors, radius, spacing, type } from '../../theme';
-import Icon from '../../components/Icon';
-import PrimaryButton from '../../components/PrimaryButton';
-import { useApp } from '../../context/AppContext';
+import { RootStackScreenProps } from '../../../navigation/types';
+import { getLocationById } from '../locations.data';
+import { locationImages } from '../../../assets';
+import { colors, radius, spacing, type } from '../../../theme';
+import Icon from '../../../components/Icon';
+import PrimaryButton from '../../../components/PrimaryButton';
+import { useApp } from '../../../context/AppContext';
 
 /** Emoji chosen by the cozy-tip label keyword. */
 const tipEmoji = (label: string): string => {
@@ -55,7 +55,7 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
     <View style={styles.root}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}
+        contentContainerStyle={{ paddingBottom: 126 + insets.bottom }}
       >
         <View style={{ height: imageHeight }}>
           <Image

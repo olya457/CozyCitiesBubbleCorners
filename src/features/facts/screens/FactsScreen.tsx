@@ -10,15 +10,15 @@ import {
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { TabScreenProps } from '../../navigation/types';
-import Screen from '../../components/Screen';
-import Icon from '../../components/Icon';
-import BubblePointsBadge from '../../components/BubblePointsBadge';
-import Toast, { ToastState } from '../../components/Toast';
-import { facts } from '../../data/facts';
-import { DAILY_TASK_REWARD, getDailyTask, getDailyTaskKey } from '../../data/tasks';
-import { colors, radius, spacing, type } from '../../theme';
-import { useApp } from '../../context/AppContext';
+import { TabScreenProps } from '../../../navigation/types';
+import Screen from '../../../components/Screen';
+import Icon from '../../../components/Icon';
+import BubblePointsBadge from '../../../components/BubblePointsBadge';
+import Toast, { ToastState } from '../../../components/Toast';
+import { facts } from '../facts.data';
+import { DAILY_TASK_REWARD, getDailyTask, getDailyTaskKey } from '../tasks.data';
+import { colors, radius, spacing, type } from '../../../theme';
+import { useApp } from '../../../context/AppContext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -113,7 +113,7 @@ const FactsScreen: React.FC<TabScreenProps<'Facts'>> = () => {
 };
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
+  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 130 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

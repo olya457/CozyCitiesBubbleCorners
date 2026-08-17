@@ -2,12 +2,12 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { RootStackScreenProps } from '../../navigation/types';
-import GradientBackground from '../../components/GradientBackground';
-import Icon from '../../components/Icon';
-import BubblePointsBadge from '../../components/BubblePointsBadge';
-import { pickQuizQuestions, POINTS_PER_CORRECT } from '../../data/quiz';
-import { colors, radius, spacing, type } from '../../theme';
+import { RootStackScreenProps } from '../../../navigation/types';
+import GradientBackground from '../../../components/GradientBackground';
+import Icon from '../../../components/Icon';
+import BubblePointsBadge from '../../../components/BubblePointsBadge';
+import { pickQuizQuestions, POINTS_PER_CORRECT } from '../quiz.data';
+import { colors, radius, spacing, type } from '../../../theme';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 

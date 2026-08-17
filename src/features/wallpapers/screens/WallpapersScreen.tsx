@@ -1,15 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { TabScreenProps } from '../../navigation/types';
-import Screen from '../../components/Screen';
-import Chip from '../../components/Chip';
-import Icon from '../../components/Icon';
-import BubblePointsBadge, { BubbleMark } from '../../components/BubblePointsBadge';
-import Toast, { ToastState } from '../../components/Toast';
-import { wallpapers } from '../../data/wallpapers';
-import { wallpaperImages } from '../../assets';
-import { colors, radius, spacing, type } from '../../theme';
-import { useApp } from '../../context/AppContext';
+import { TabScreenProps } from '../../../navigation/types';
+import Screen from '../../../components/Screen';
+import Chip from '../../../components/Chip';
+import Icon from '../../../components/Icon';
+import BubblePointsBadge, { BubbleMark } from '../../../components/BubblePointsBadge';
+import Toast, { ToastState } from '../../../components/Toast';
+import { wallpapers } from '../wallpapers.data';
+import { wallpaperImages } from '../../../assets';
+import { colors, radius, spacing, type } from '../../../theme';
+import { useApp } from '../../../context/AppContext';
 
 type Filter = 'All' | 'Unlocked' | 'Locked';
 
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   progressDots: { flexDirection: 'row', gap: 5 },
   progressDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.aquaSoft },
   progressDotFilled: { backgroundColor: colors.teal },
-  list: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
+  list: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 130 },
   column: { gap: spacing.md },
   card: { flex: 1, marginBottom: spacing.lg },
   imageWrap: {
