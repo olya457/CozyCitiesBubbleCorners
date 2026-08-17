@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
+  Animated,
   Image,
   Pressable,
   ScrollView,
@@ -39,6 +40,10 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
   const insets = useSafeAreaInsets();
   const { isSaved, toggleSavedPlace } = useApp();
   const location = getLocationById(route.params.id);
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const heroIntro = useRef(new Animated.Value(0)).current;
+  const contentIntro = useRef(new Animated.Value(0)).current;
+  const footerIntro = useRef(new Animated.Value(0)).current;
 
   if (!location) {
     return (
@@ -50,18 +55,95 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
 
   const saved = isSaved(location.id);
   const imageHeight = Math.min(width * 0.78, 320);
+  const tagAnims = location.tags.map(
+    (_, i) => contentIntro.interpolate({
+      inputRange: [0, 0.22 + i * 0.08, 0.5 + i * 0.08, 1],
+      outputRange: [0, 0, 1, 1],
+      extrapolate: 'clamp',
+    }),
+  );
+  const bodyFade = contentIntro.interpolate({
+    inputRange: [0, 0.15, 0.55, 1],
+    outputRange: [0, 0, 1, 1],
+    extrapolate: 'clamp',
+  });
+  const bodyLift = contentIntro.interpolate({
+    inputRange: [0, 1],
+    outputRange: [28, 0],
+  });
+  const heroScale = Animated.add(
+    heroIntro.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1.08, 1],
+    }),
+    scrollY.interpolate({
+      inputRange: [-140, 0, 180],
+      outputRange: [0.08, 0, -0.05],
+      extrapolate: 'clamp',
+    }),
+  );
+  const heroTranslateY = scrollY.interpolate({
+    inputRange: [-140, 0, 220],
+    outputRange: [-22, 0, 34],
+    extrapolate: 'clamp',
+  });
+  const heroOverlayOpacity = heroIntro.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.34, 0.12],
+  });
+  const footerTranslateY = footerIntro.interpolate({
+    inputRange: [0, 1],
+    outputRange: [42, 0],
+  });
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.timing(heroIntro, {
+        toValue: 1,
+        duration: 700,
+        useNativeDriver: true,
+      }),
+      Animated.parallel([
+        Animated.timing(contentIntro, {
+          toValue: 1,
+          duration: 650,
+          useNativeDriver: true,
+        }),
+        Animated.spring(footerIntro, {
+          toValue: 1,
+          friction: 8,
+          tension: 85,
+          useNativeDriver: true,
+        }),
+      ]),
+    ]).start();
+  }, [contentIntro, footerIntro, heroIntro]);
 
   return (
     <View style={styles.root}>
-      <ScrollView
+      <Animated.ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 126 + insets.bottom }}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: true },
+        )}
+        scrollEventThrottle={16}
       >
         <View style={{ height: imageHeight }}>
-          <Image
+          <Animated.Image
             source={locationImages[location.id]}
-            style={styles.image}
+            style={[
+              styles.image,
+              {
+                transform: [{ translateY: heroTranslateY }, { scale: heroScale }],
+              },
+            ]}
             resizeMode="cover"
+          />
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.imageOverlay, { opacity: heroOverlayOpacity }]}
           />
           <SafeAreaView edges={['top']} style={styles.headerBar}>
             <Pressable style={styles.roundBtn} onPress={() => navigation.goBack()} hitSlop={8}>
@@ -81,54 +163,175 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
           </SafeAreaView>
         </View>
 
-        <View style={styles.body}>
-          <Text style={styles.name}>{location.name}</Text>
-          <Text style={styles.region}>
+        <Animated.View
+          style={[
+            styles.body,
+            {
+              opacity: bodyFade,
+              transform: [{ translateY: bodyLift }],
+            },
+          ]}
+        >
+          <Animated.Text style={[styles.name, { opacity: bodyFade }]}>{location.name}</Animated.Text>
+          <Animated.Text style={[styles.region, { opacity: bodyFade }]}>
             {location.country} · {location.region} · {location.category}
-          </Text>
+          </Animated.Text>
 
           <View style={styles.tags}>
             {location.tags.map((t, i) => (
-              <View key={t} style={[styles.tag, { backgroundColor: tagColor(i) }]}>
+              <Animated.View
+                key={t}
+                style={[
+                  styles.tag,
+                  {
+                    backgroundColor: tagColor(i),
+                    opacity: tagAnims[i],
+                    transform: [
+                      {
+                        translateY: contentIntro.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [14 + i * 3, 0],
+                        }),
+                      },
+                      {
+                        scale: contentIntro.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0.9, 1],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+              >
                 <Text style={styles.tagText}>{t}</Text>
-              </View>
+              </Animated.View>
             ))}
           </View>
 
-          <Text style={styles.description}>{location.description}</Text>
+          <Animated.Text style={[styles.description, { opacity: bodyFade }]}>
+            {location.description}
+          </Animated.Text>
 
-          <View style={styles.panel}>
+          <Animated.View
+            style={[
+              styles.panel,
+              {
+                opacity: contentIntro.interpolate({
+                  inputRange: [0, 0.18, 0.75, 1],
+                  outputRange: [0, 0, 1, 1],
+                  extrapolate: 'clamp',
+                }),
+                transform: [
+                  {
+                    translateY: contentIntro.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [34, 0],
+                    }),
+                  },
+                ],
+              },
+            ]}
+          >
             <Text style={styles.panelTitle}>✨ How to Spend Time Here</Text>
             {location.howToSpendTime.map((step, i) => (
-              <View key={i} style={styles.stepRow}>
+              <Animated.View
+                key={i}
+                style={[
+                  styles.stepRow,
+                  {
+                    opacity: contentIntro.interpolate({
+                      inputRange: [0, 0.35 + i * 0.03, 0.58 + i * 0.03, 1],
+                      outputRange: [0, 0, 1, 1],
+                      extrapolate: 'clamp',
+                    }),
+                    transform: [
+                      {
+                        translateX: contentIntro.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [18, 0],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+              >
                 <View style={styles.stepNum}>
                   <Text style={styles.stepNumText}>{i + 1}</Text>
                 </View>
                 <Text style={styles.stepText}>{step}</Text>
-              </View>
+              </Animated.View>
             ))}
-          </View>
+          </Animated.View>
 
-          <View style={[styles.panel, styles.tipsPanel]}>
+          <Animated.View
+            style={[
+              styles.panel,
+              styles.tipsPanel,
+              {
+                opacity: contentIntro.interpolate({
+                  inputRange: [0, 0.45, 0.9, 1],
+                  outputRange: [0, 0, 1, 1],
+                  extrapolate: 'clamp',
+                }),
+                transform: [
+                  {
+                    translateY: contentIntro.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [38, 0],
+                    }),
+                  },
+                ],
+              },
+            ]}
+          >
             <Text style={styles.panelTitle}>🌟 Cozy Tips</Text>
             {location.cozyTips.map((tip, i) => (
-              <View key={i} style={styles.tipRow}>
+              <Animated.View
+                key={i}
+                style={[
+                  styles.tipRow,
+                  {
+                    opacity: contentIntro.interpolate({
+                      inputRange: [0, 0.52 + i * 0.03, 0.74 + i * 0.03, 1],
+                      outputRange: [0, 0, 1, 1],
+                      extrapolate: 'clamp',
+                    }),
+                    transform: [
+                      {
+                        translateX: contentIntro.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [22, 0],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+              >
                 <Text style={styles.tipEmoji}>{tipEmoji(tip.label)}</Text>
                 <Text style={styles.tipLabel}>{tip.label}</Text>
                 <Text style={styles.tipValue}>{tip.value}</Text>
-              </View>
+              </Animated.View>
             ))}
-          </View>
-        </View>
-      </ScrollView>
+          </Animated.View>
+        </Animated.View>
+      </Animated.ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+      <Animated.View
+        style={[
+          styles.footer,
+          {
+            paddingBottom: Math.max(insets.bottom, 12),
+            opacity: footerIntro,
+            transform: [{ translateY: footerTranslateY }],
+          },
+        ]}
+      >
         <PrimaryButton
           label="Build Route"
           left={<Icon name="route" size={20} color={colors.white} />}
           onPress={() => navigation.navigate('Main', { screen: 'Map' })}
         />
-      </View>
+      </Animated.View>
     </View>
   );
 };
@@ -139,6 +342,14 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.aquaLight },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+  imageOverlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(21,99,109,0.18)',
+  },
   headerBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',

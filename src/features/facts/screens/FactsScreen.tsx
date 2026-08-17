@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   LayoutAnimation,
   Platform,
   Pressable,
@@ -28,6 +29,7 @@ const FactsScreen: React.FC<TabScreenProps<'Facts'>> = () => {
   const { points, completeTask, isTaskDone } = useApp();
   const [expanded, setExpanded] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastState>(null);
+  const intro = useRef(new Animated.Value(0)).current;
 
   const taskText = useMemo(() => getDailyTask(), []);
   const taskKey = useMemo(() => getDailyTaskKey(), []);
@@ -44,22 +46,53 @@ const FactsScreen: React.FC<TabScreenProps<'Facts'>> = () => {
     setExpanded(prev => (prev === id ? null : id));
   };
 
+  useEffect(() => {
+    Animated.timing(intro, {
+      toValue: 1,
+      duration: 800,
+      useNativeDriver: true,
+    }).start();
+  }, [intro]);
+
   return (
     <Screen>
       <Toast toast={toast} topOffset={8} onHide={() => setToast(null)} />
-      <ScrollView
+      <Animated.ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
+        style={{ opacity: intro }}
       >
-        <View style={styles.header}>
+        <Animated.View
+          style={{
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [22, 0] }),
+              },
+            ],
+          }}
+        >
+          <View style={styles.header}>
           <View>
             <Text style={styles.eyebrow}>DID YOU KNOW?</Text>
             <Text style={styles.title}>Cozy Facts</Text>
           </View>
           <BubblePointsBadge points={points} />
-        </View>
+          </View>
+        </Animated.View>
 
-        <View style={styles.taskCard}>
+        <Animated.View
+          style={[
+            styles.taskCard,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }),
+                },
+              ],
+            },
+          ]}
+        >
           <LinearGradient
             colors={[colors.teal, colors.primaryDark]}
             start={{ x: 0, y: 0 }}
@@ -85,14 +118,46 @@ const FactsScreen: React.FC<TabScreenProps<'Facts'>> = () => {
               {done ? 'Task Completed' : 'Complete Task'}
             </Text>
           </Pressable>
-        </View>
+        </Animated.View>
 
-        <Text style={styles.sectionTitle}>Fascinating Corners</Text>
+        <Animated.Text
+          style={[
+            styles.sectionTitle,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }),
+                },
+              ],
+            },
+          ]}
+        >
+          Fascinating Corners
+        </Animated.Text>
 
         {facts.map(fact => {
           const open = expanded === fact.id;
           return (
-            <Pressable key={fact.id} style={styles.factCard} onPress={() => toggle(fact.id)}>
+            <Animated.View
+              key={fact.id}
+              style={{
+                opacity: intro.interpolate({
+                  inputRange: [0, 0.22 + fact.id * 0.01, 0.6 + fact.id * 0.005, 1],
+                  outputRange: [0, 0, 1, 1],
+                  extrapolate: 'clamp',
+                }),
+                transform: [
+                  {
+                    translateY: intro.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [16 + (fact.id % 5) * 3, 0],
+                    }),
+                  },
+                ],
+              }}
+            >
+              <Pressable style={styles.factCard} onPress={() => toggle(fact.id)}>
               <View style={styles.factRow}>
                 <View style={styles.factIcon}>
                   <Text style={styles.factEmoji}>{fact.emoji}</Text>
@@ -104,10 +169,11 @@ const FactsScreen: React.FC<TabScreenProps<'Facts'>> = () => {
                 <Text style={[styles.chevron, open && styles.chevronOpen]}>⌄</Text>
               </View>
               {open && <Text style={styles.factText}>{fact.text}</Text>}
-            </Pressable>
+              </Pressable>
+            </Animated.View>
           );
         })}
-      </ScrollView>
+      </Animated.ScrollView>
     </Screen>
   );
 };

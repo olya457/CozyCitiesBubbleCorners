@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { TabScreenProps } from '../../../navigation/types';
 import Screen from '../../../components/Screen';
 import Chip from '../../../components/Chip';
@@ -17,6 +17,7 @@ const WallpapersScreen: React.FC<TabScreenProps<'Wallpapers'>> = () => {
   const { points, unlockedWallpapers, unlockWallpaper } = useApp();
   const [filter, setFilter] = useState<Filter>('All');
   const [toast, setToast] = useState<ToastState>(null);
+  const intro = useRef(new Animated.Value(0)).current;
 
   const unlockedCount = unlockedWallpapers.length;
 
@@ -40,33 +41,95 @@ const WallpapersScreen: React.FC<TabScreenProps<'Wallpapers'>> = () => {
     setToast({ message: 'Your cozy wallpaper is ready', kind: 'success' });
   };
 
+  useEffect(() => {
+    Animated.timing(intro, {
+      toValue: 1,
+      duration: 750,
+      useNativeDriver: true,
+    }).start();
+  }, [intro]);
+
   return (
     <Screen>
       <Toast toast={toast} topOffset={8} onHide={() => setToast(null)} />
 
-      <View style={styles.header}>
-        <View style={styles.headerTop}>
+      <Animated.View
+        style={[
+          styles.header,
+          {
+            opacity: intro,
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [22, 0] }),
+              },
+            ],
+          },
+        ]}
+      >
+        <Animated.View
+          style={{
+            opacity: intro,
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }),
+              },
+            ],
+          }}
+        >
+          <View style={styles.headerTop}>
           <View>
             <Text style={styles.eyebrow}>YOUR COLLECTION</Text>
             <Text style={styles.title}>Wallpapers</Text>
           </View>
           <BubblePointsBadge points={points} />
-        </View>
+          </View>
+        </Animated.View>
 
-        <View style={styles.banner}>
+        <Animated.View
+          style={[
+            styles.banner,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.12, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }),
+                },
+              ],
+            },
+          ]}
+        >
           <BubbleMark size={18} />
           <Text style={styles.bannerText}>
             {points} Bubble Points available — get more by taking quizzes and completing daily tasks
           </Text>
-        </View>
+        </Animated.View>
 
-        <View style={styles.filters}>
+        <Animated.View
+          style={[
+            styles.filters,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.22, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }),
+                },
+              ],
+            },
+          ]}
+        >
           <Chip label="All" active={filter === 'All'} onPress={() => setFilter('All')} />
           <Chip label="✓ Unlocked" active={filter === 'Unlocked'} onPress={() => setFilter('Unlocked')} />
           <Chip label="🔒 Locked" active={filter === 'Locked'} onPress={() => setFilter('Locked')} />
-        </View>
+        </Animated.View>
 
-        <View style={styles.countRow}>
+        <Animated.View
+          style={[
+            styles.countRow,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 0, 1] }),
+            },
+          ]}
+        >
           <Text style={styles.countText}>
             {unlockedCount} of {wallpapers.length} unlocked
           </Text>
@@ -78,10 +141,21 @@ const WallpapersScreen: React.FC<TabScreenProps<'Wallpapers'>> = () => {
               />
             ))}
           </View>
-        </View>
-      </View>
+        </Animated.View>
+      </Animated.View>
 
-      <FlatList
+      <Animated.View
+        style={{
+          flex: 1,
+          opacity: intro.interpolate({ inputRange: [0, 0.38, 1], outputRange: [0, 0, 1] }),
+          transform: [
+            {
+              translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [26, 0] }),
+            },
+          ],
+        }}
+      >
+        <FlatList
         data={data}
         keyExtractor={w => w.id}
         numColumns={2}
@@ -93,7 +167,20 @@ const WallpapersScreen: React.FC<TabScreenProps<'Wallpapers'>> = () => {
           return (
             <View style={styles.card}>
               <View style={styles.imageWrap}>
-                <Image source={wallpaperImages[item.id]} style={styles.image} resizeMode="cover" />
+                <Animated.Image
+                  source={wallpaperImages[item.id]}
+                  style={[
+                    styles.image,
+                    {
+                      transform: [
+                        {
+                          scale: intro.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] }),
+                        },
+                      ],
+                    },
+                  ]}
+                  resizeMode="cover"
+                />
                 {unlocked ? (
                   <View style={styles.unlockedBadge}>
                     <Icon name="check" size={12} color={colors.white} />
@@ -123,6 +210,7 @@ const WallpapersScreen: React.FC<TabScreenProps<'Wallpapers'>> = () => {
           );
         }}
       />
+      </Animated.View>
     </Screen>
   );
 };

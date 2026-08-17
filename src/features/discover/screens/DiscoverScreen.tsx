@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   FlatList,
   ScrollView,
   StyleSheet,
@@ -21,6 +22,7 @@ const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) =>
   const { points } = useApp();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All');
+  const intro = useRef(new Animated.Value(0)).current;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,18 +38,42 @@ const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) =>
     });
   }, [query, filter]);
 
+  useEffect(() => {
+    Animated.timing(intro, {
+      toValue: 1,
+      duration: 700,
+      useNativeDriver: true,
+    }).start();
+  }, [intro]);
+
+  const fadeUp = (delayFactor: number, distance: number) => ({
+    opacity: intro.interpolate({
+      inputRange: [0, delayFactor, 1],
+      outputRange: [0, 0, 1],
+      extrapolate: 'clamp',
+    }),
+    transform: [
+      {
+        translateY: intro.interpolate({
+          inputRange: [0, 1],
+          outputRange: [distance, 0],
+        }),
+      },
+    ],
+  });
+
   return (
     <Screen>
-      <View style={styles.header}>
-        <View style={styles.headerTop}>
+      <Animated.View style={[styles.header, fadeUp(0.05, 24)]}>
+        <Animated.View style={[styles.headerTop, fadeUp(0.1, 18)]}>
           <View>
             <Text style={styles.eyebrow}>DISCOVER</Text>
             <Text style={styles.title}>Bubble Corners</Text>
           </View>
           <BubblePointsBadge points={points} />
-        </View>
+        </Animated.View>
 
-        <View style={styles.search}>
+        <Animated.View style={[styles.search, fadeUp(0.18, 20)]}>
           <Icon name="search" size={18} color={colors.textMuted} />
           <TextInput
             value={query}
@@ -56,9 +82,10 @@ const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) =>
             placeholderTextColor={colors.textMuted}
             style={styles.searchInput}
           />
-        </View>
+        </Animated.View>
 
-        <ScrollView
+        <Animated.View style={fadeUp(0.26, 18)}>
+          <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           style={styles.filters}
@@ -67,10 +94,12 @@ const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) =>
           {['All', ...LOCATION_FILTERS].map(f => (
             <Chip key={f} label={f} active={filter === f} onPress={() => setFilter(f)} />
           ))}
-        </ScrollView>
-      </View>
+          </ScrollView>
+        </Animated.View>
+      </Animated.View>
 
-      <FlatList
+      <Animated.View style={[styles.listWrap, fadeUp(0.34, 24)]}>
+        <FlatList
         data={filtered}
         keyExtractor={l => l.id}
         showsVerticalScrollIndicator={false}
@@ -90,6 +119,7 @@ const DiscoverScreen: React.FC<TabScreenProps<'Discover'>> = ({ navigation }) =>
           />
         )}
       />
+      </Animated.View>
     </Screen>
   );
 };
@@ -122,6 +152,7 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, ...type.body, color: colors.textDark, padding: 0 },
   filters: { marginTop: spacing.lg, marginHorizontal: -spacing.xl },
   filtersContent: { paddingHorizontal: spacing.xl },
+  listWrap: { flex: 1 },
   list: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: 130 },
   sectionTitle: { ...type.h2, color: colors.primaryDark, marginBottom: spacing.md },
   empty: { ...type.body, color: colors.textMuted, textAlign: 'center', marginTop: spacing.xxl },

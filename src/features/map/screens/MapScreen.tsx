@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Image,
   Modal,
   Pressable,
@@ -34,6 +35,7 @@ const MapScreen: React.FC<TabScreenProps<'Map'>> = ({ navigation }) => {
   const [toast, setToast] = useState<ToastState>(null);
   const [pending, setPending] = useState<LatLng | null>(null);
   const [title, setTitle] = useState('');
+  const intro = useRef(new Animated.Value(0)).current;
 
   const selected = useMemo(
     () => locations.find(l => l.id === selectedId) ?? null,
@@ -79,16 +81,49 @@ const MapScreen: React.FC<TabScreenProps<'Map'>> = ({ navigation }) => {
     setRouteOn(v => !v);
   };
 
+  useEffect(() => {
+    Animated.spring(intro, {
+      toValue: 1,
+      friction: 8,
+      tension: 70,
+      useNativeDriver: true,
+    }).start();
+  }, [intro]);
+
   return (
     <Screen>
       <Toast toast={toast} topOffset={8} onHide={() => setToast(null)} />
 
-      <View style={styles.header}>
+      <Animated.View
+        style={[
+          styles.header,
+          {
+            opacity: intro,
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }),
+              },
+            ],
+          },
+        ]}
+      >
         <Text style={styles.title}>Cozy Map</Text>
         <BubblePointsBadge points={points} />
-      </View>
+      </Animated.View>
 
-      <View style={styles.mapContainer}>
+      <Animated.View
+        style={[
+          styles.mapContainer,
+          {
+            opacity: intro.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0, 1] }),
+            transform: [
+              {
+                scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }),
+              },
+            ],
+          },
+        ]}
+      >
         <MapView
           style={StyleSheet.absoluteFill}
           initialRegion={INITIAL_REGION}
@@ -147,19 +182,44 @@ const MapScreen: React.FC<TabScreenProps<'Map'>> = ({ navigation }) => {
           </View>
         )}
 
-        <View style={styles.hintPill} pointerEvents="none">
+        <Animated.View
+          style={[
+            styles.hintPill,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [-12, 0] }),
+                },
+              ],
+            },
+          ]}
+          pointerEvents="none"
+        >
           <Icon name="plus" size={14} color={colors.primaryDark} />
           <Text style={styles.hintText}>Tap the map to add your own point</Text>
-        </View>
-      </View>
+        </Animated.View>
+      </Animated.View>
 
-      <View style={styles.footer}>
+      <Animated.View
+        style={[
+          styles.footer,
+          {
+            opacity: intro.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0, 0, 1] }),
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [26, 0] }),
+              },
+            ],
+          },
+        ]}
+      >
         <PrimaryButton
           label={routeOn ? 'Hide Route' : 'Build Route'}
           left={<Icon name="route" size={20} color={colors.white} />}
           onPress={onBuildRoute}
         />
-      </View>
+      </Animated.View>
 
       <Modal
         visible={!!pending}

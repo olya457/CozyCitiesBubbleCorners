@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { TabScreenProps } from '../../../navigation/types';
 import Screen from '../../../components/Screen';
 import PrimaryButton from '../../../components/PrimaryButton';
@@ -13,6 +13,16 @@ const QuizIntroScreen: React.FC<TabScreenProps<'Quiz'>> = ({ navigation }) => {
   const { points } = useApp();
   const { width } = useWindowDimensions();
   const logo = Math.min(width * 0.5, 200);
+  const intro = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.spring(intro, {
+      toValue: 1,
+      friction: 8,
+      tension: 75,
+      useNativeDriver: true,
+    }).start();
+  }, [intro]);
 
   return (
     <Screen>
@@ -24,41 +34,129 @@ const QuizIntroScreen: React.FC<TabScreenProps<'Quiz'>> = ({ navigation }) => {
           <BubblePointsBadge points={points} />
         </View>
 
-        <Image
+        <Animated.Image
           source={images.logoBubble}
-          style={[styles.logo, { width: logo, height: logo }]}
+          style={[
+            styles.logo,
+            {
+              width: logo,
+              height: logo,
+              opacity: intro,
+              transform: [
+                {
+                  scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }),
+                },
+                {
+                  rotate: intro.interpolate({ inputRange: [0, 1], outputRange: ['-18deg', '0deg'] }),
+                },
+              ],
+            },
+          ]}
           resizeMode="contain"
         />
 
-        <Text style={styles.title}>Cozy Corner Quiz</Text>
-        <Text style={styles.subtitle}>
+        <Animated.Text
+          style={[
+            styles.title,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.12, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }),
+                },
+              ],
+            },
+          ]}
+        >
+          Cozy Corner Quiz
+        </Animated.Text>
+        <Animated.Text
+          style={[
+            styles.subtitle,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }),
+                },
+              ],
+            },
+          ]}
+        >
           Test how well you know Britain and Europe’s charming streets, villages, gardens, cafés,
           and travel corners.
-        </Text>
+        </Animated.Text>
 
         <View style={styles.tiles}>
-          <View style={styles.tile}>
+          <Animated.View
+            style={[
+              styles.tile,
+              {
+                opacity: intro.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 0, 1] }),
+                transform: [
+                  {
+                    translateX: intro.interpolate({ inputRange: [0, 1], outputRange: [-24, 0] }),
+                  },
+                ],
+              },
+            ]}
+          >
             <Text style={styles.tileEmoji}>🌿</Text>
             <Text style={styles.tileTitle}>{QUIZ_LENGTH} questions</Text>
             <Text style={styles.tileSub}>Mixed difficulty</Text>
-          </View>
-          <View style={styles.tile}>
+          </Animated.View>
+          <Animated.View
+            style={[
+              styles.tile,
+              {
+                opacity: intro.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0, 1] }),
+                transform: [
+                  {
+                    translateX: intro.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }),
+                  },
+                ],
+              },
+            ]}
+          >
             <Text style={styles.tileEmoji}>💫</Text>
             <Text style={styles.tileTitle}>Get Points</Text>
             <Text style={styles.tileSub}>{POINTS_PER_CORRECT} per correct answer</Text>
-          </View>
+          </Animated.View>
         </View>
 
-        <View style={styles.note}>
+        <Animated.View
+          style={[
+            styles.note,
+            {
+              opacity: intro.interpolate({ inputRange: [0, 0.42, 1], outputRange: [0, 0, 1] }),
+              transform: [
+                {
+                  scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }),
+                },
+              ],
+            },
+          ]}
+        >
           <Text style={styles.noteTitle}>Earn Bubble Points for correct answers</Text>
           <Text style={styles.noteSub}>Use points to unlock beautiful wallpapers</Text>
-        </View>
+        </Animated.View>
 
-        <PrimaryButton
-          label="Start Quiz ✨"
-          style={styles.startBtn}
-          onPress={() => navigation.navigate('QuizPlay')}
-        />
+        <Animated.View
+          style={{
+            opacity: intro.interpolate({ inputRange: [0, 0.52, 1], outputRange: [0, 0, 1] }),
+            transform: [
+              {
+                translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }),
+              },
+            ],
+          }}
+        >
+          <PrimaryButton
+            label="Start Quiz ✨"
+            style={styles.startBtn}
+            onPress={() => navigation.navigate('QuizPlay')}
+          />
+        </Animated.View>
       </ScrollView>
     </Screen>
   );
