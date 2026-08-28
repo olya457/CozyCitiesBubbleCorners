@@ -1,9 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
-  Image,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -44,6 +42,29 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
   const heroIntro = useRef(new Animated.Value(0)).current;
   const contentIntro = useRef(new Animated.Value(0)).current;
   const footerIntro = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.timing(heroIntro, {
+        toValue: 1,
+        duration: 700,
+        useNativeDriver: true,
+      }),
+      Animated.parallel([
+        Animated.timing(contentIntro, {
+          toValue: 1,
+          duration: 650,
+          useNativeDriver: true,
+        }),
+        Animated.spring(footerIntro, {
+          toValue: 1,
+          friction: 8,
+          tension: 85,
+          useNativeDriver: true,
+        }),
+      ]),
+    ]).start();
+  }, [contentIntro, footerIntro, heroIntro]);
 
   if (!location) {
     return (
@@ -95,29 +116,6 @@ const LocationDetailScreen: React.FC<RootStackScreenProps<'LocationDetail'>> = (
     inputRange: [0, 1],
     outputRange: [42, 0],
   });
-
-  useEffect(() => {
-    Animated.sequence([
-      Animated.timing(heroIntro, {
-        toValue: 1,
-        duration: 700,
-        useNativeDriver: true,
-      }),
-      Animated.parallel([
-        Animated.timing(contentIntro, {
-          toValue: 1,
-          duration: 650,
-          useNativeDriver: true,
-        }),
-        Animated.spring(footerIntro, {
-          toValue: 1,
-          friction: 8,
-          tension: 85,
-          useNativeDriver: true,
-        }),
-      ]),
-    ]).start();
-  }, [contentIntro, footerIntro, heroIntro]);
 
   return (
     <View style={styles.root}>

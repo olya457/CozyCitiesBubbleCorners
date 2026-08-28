@@ -1,11 +1,11 @@
 /**
- * Central color palette for Cozy Cities: Bubble Corners.
- * Derived from the app's teal gradient identity (#15636D -> #6ACBC4).
+ * Central color palette for Cozy Corner Cities.
+ * Shifted to a darker blue screen theme while keeping the bright accents.
  */
 export const colors = {
   // Brand gradient
-  gradientTop: '#15636D',
-  gradientBottom: '#6ACBC4',
+  gradientTop: '#081A3A',
+  gradientBottom: '#123A78',
 
   // Core teals
   primaryDark: '#15636D',
@@ -15,8 +15,8 @@ export const colors = {
   aqua: '#9FDCD6',
   aquaSoft: '#BFE7E2',
   aquaLight: '#D9F1EE',
-  // Shared background for screens and the bottom navigation bar.
-  screenBg: '#96E2E7',
+  // Shared dark-blue background for screens and the bottom navigation bar.
+  screenBg: '#081A3A',
 
   // Accents
   orange: '#F0A94C',
