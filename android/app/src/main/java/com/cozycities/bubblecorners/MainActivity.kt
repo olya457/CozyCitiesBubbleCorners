@@ -1,4 +1,4 @@
-package com.cozycitiesbubblecorners
+package com.cozycities.bubblecorners
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

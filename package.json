@@ -18,7 +18,7 @@
     "react": "19.2.3",
     "react-native": "0.86.2",
     "react-native-linear-gradient": "^2.8.3",
-    "react-native-maps": "^1.13.0",
+    "react-native-maps": "^1.29.0",
     "react-native-safe-area-context": "^5.8.0",
     "react-native-screens": "^4.18.0",
     "react-native-svg": "^15.15.5"

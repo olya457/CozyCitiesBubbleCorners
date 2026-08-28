@@ -128,7 +128,7 @@ const MapScreen: React.FC<TabScreenProps<'Map'>> = ({ navigation }) => {
           style={StyleSheet.absoluteFill}
           initialRegion={INITIAL_REGION}
           onPress={onMapPress}
-          showsPointsOfInterest={false}
+          showsPointsOfInterests={false}
           toolbarEnabled={false}
         >
           {locations.map(l => (
@@ -282,6 +282,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     borderRadius: radius.lg,
     overflow: 'hidden',
+    backgroundColor: colors.aquaSoft,
   },
   popup: {
     position: 'absolute',

@@ -1,4 +1,4 @@
-package com.cozycitiesbubblecorners
+package com.com.cozycities.bubblecorners
 
 import android.app.Application
 import com.facebook.react.PackageList
